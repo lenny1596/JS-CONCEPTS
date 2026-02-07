@@ -1,40 +1,45 @@
-//* Hoisting:
-//? It's a mechanism where variables and function declarations are moved to the top of their scope.
+//* ==== HOISTING ==== *//
+
+//* Definition:
+//? Hoisting is a mechanism where variable and function declarations are "lifted" 
+//? to the top of their scope during the Creation Phase of the Execution Context.
 //? IMPORTANT: Only declarations are hoisted, NOT initializations (assignments).
 
-//? 1. Function Declarations: 
-//?    - Fully hoisted. You can call them before they are written.
-greet(); // "Hello!"
+//* 1. Function Declarations:
+//? Fully hoisted. You can call them before they appear in the code.
+greet(); // Output: "Hello!"
 function greet() { console.log("Hello!"); }
 
-//? 2. Function Expressions & Arrow Functions:
-//?    - They follow variable hoisting rules.
-//?    - If declared with 'var', they are 'undefined'. If 'let/const', they are in the TDZ.
-// sayHi(); // TypeError: sayHi is not a function (it's undefined)
-var sayHi = function() { console.log("Hi!"); };
+//* 2. 'var' Variables:
+//? Hoisted and initialized as 'undefined'.
+console.log(user); // undefined
+var user = "Alice";
 
-//? 3. 'var' variables:
-//?    - Hoisted and initialized as 'undefined'.
-console.log(userName); // undefined
-var userName = "John Doe";
-console.log(userName); // John Doe
+//* 3. 'let' and 'const' Variables:
+//? They are hoisted but NOT initialized.
+//? Accessing them before declaration causes a ReferenceError.
+// console.log(age); // ReferenceError
+let age = 25;
 
-//? 4. 'let' and 'const' variables:
-//?    - THEY ARE HOISTED, but NOT initialized.
-//?    - They enter the Temporal Dead Zone (TDZ) until the line they are declared on is executed.
-// console.log(userAge); // ReferenceError: Cannot access 'userAge' before initialization
-let userAge = "21";
+//* 4. Function Expressions & Arrow Functions:
+//? They follow the rules of the variable keyword (var, let, or const) they use.
+// sayHi(); // TypeError if 'var', ReferenceError if 'let/const'
+var sayHi = () => { console.log("Hi!"); };
 
-//? 5. Class Declarations:
-//?    - Like let/const, they are hoisted but remain uninitialized (in TDZ).
+//* 5. Classes:
+//? Hoisted but uninitialized (behave like let/const).
 
-//! Summary of "The Why":
-//! During the Creation Phase of the Execution Context:
-//! - GEC/FEC scans the code for declarations.
-//! - Function declarations are stored with their full content.
-//! - 'var' variables are stored and set to 'undefined'.
-//! - 'let', 'const', and Classes are stored but marked as "uninitialized".
+//* The Temporal Dead Zone (TDZ):
+//? The period of time/zone between the start of a scope and the actual line of declaration.
+//? The TDZ exists for let, const, and classes.
 
-//! During the Execution Phase:
-//! - Code runs line by line.
-//! - When the engine hits the line where 'let' or 'const' is assigned, the TDZ ends for that variable.
+//* Summary of "The Why":
+//! During Creation Phase:
+//! - JS Engine scans for keywords like function, var, let, const.
+//! - Functions: Stored with full code.
+//! - var: Stored as undefined.
+//! - let/const: Stored as "uninitialized" (TDZ).
+
+//! During Execution Phase:
+//! - Engine runs code line by line.
+//! - When it hits the assignment, it fills the memory with the actual value.
